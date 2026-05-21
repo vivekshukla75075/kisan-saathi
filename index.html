@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>किसान साथी — Shrawasti</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --soil: #3d2b1f;
+    --earth: #6b4226;
+    --wheat: #d4a843;
+    --wheat-light: #f0c96a;
+    --leaf: #2d6a2f;
+    --leaf-light: #4a9e4c;
+    --sky: #e8f4f8;
+    --cream: #fdf6e3;
+    --mitti: #c4956a;
+    --white: #ffffff;
+    --text-dark: #1a1a1a;
+    --text-mid: #4a4a4a;
+    --shadow: rgba(61,43,31,0.15);
+    --glow: rgba(212,168,67,0.3);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Baloo 2', sans-serif; background: var(--cream); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+
+  header {
+    background: linear-gradient(135deg, var(--soil) 0%, var(--earth) 60%, var(--leaf) 100%);
+    padding: 0; position: relative; overflow: hidden;
+  }
+  header::before {
+    content: ''; position: absolute; top: -50%; right: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(212,168,67,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-inner {
+    max-width: 900px; margin: 0 auto; padding: 28px 24px 24px;
+    display: flex; align-items: center; gap: 16px; position: relative; z-index: 1;
+  }
+  .logo-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--wheat), var(--wheat-light));
+    border-radius: 16px; display: flex; align-items: center; justify-content: center;
+    font-size: 28px; box-shadow: 0 4px 20px rgba(212,168,67,0.4); flex-shrink: 0;
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 4px 20px rgba(212,168,67,0.4); }
+    50% { box-shadow: 0 4px 32px rgba(212,168,67,0.7); }
+  }
+  .header-text h1 { font-size: 28px; font-weight: 800; color: var(--wheat-light); line-height: 1.1; }
+  .header-text p { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 3px; }
+  .badge {
+    margin-left: auto; background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.9);
+    padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 600; flex-shrink: 0;
+  }
+
+  .tabs { background: var(--soil); display: flex; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 14px 20px; font-size: 13px; font-weight: 600;
+    color: rgba(255,255,255,0.55); cursor: pointer; border-bottom: 3px solid transparent;
+    transition: all 0.25s; white-space: nowrap; font-family: 'Baloo 2', sans-serif;
+    background: none; border-left: none; border-right: none; border-top: none;
+  }
+  .tab:hover { color: rgba(255,255,255,0.85); }
+  .tab.active { color: var(--wheat-light); border-bottom-color: var(--wheat); }
+
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeUp 0.4s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--white); border-radius: 20px; padding: 24px; margin-bottom: 20px;
+    box-shadow: 0 2px 20px var(--shadow); border: 1px solid rgba(196,149,106,0.15);
+  }
+  .card-title {
+    font-size: 18px; font-weight: 700; color: var(--soil); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-title span { font-size: 22px; }
+
+  .input-group { margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--earth); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  input, select, textarea {
+    width: 100%; padding: 14px 16px; border: 2px solid #e8ddd5; border-radius: 12px;
+    font-size: 15px; font-family: 'Baloo 2', sans-serif; color: var(--text-dark);
+    background: var(--cream); transition: all 0.2s; outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--wheat); background: var(--white); box-shadow: 0 0 0 4px var(--glow);
+  }
+  textarea { resize: vertical; min-height: 100px; }
+  select {
+    cursor: pointer; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b4226' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px;
+  }
+
+  .media-btns { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .media-btn {
+    flex: 1; min-width: 100px; padding: 12px; border: 2px dashed #c4956a;
+    border-radius: 12px; background: rgba(196,149,106,0.06); color: var(--earth);
+    font-size: 13px; font-weight: 600; cursor: pointer; text-align: center;
+    transition: all 0.2s; font-family: 'Baloo 2', sans-serif;
+  }
+  .media-btn:hover { background: rgba(196,149,106,0.15); border-color: var(--earth); }
+  .media-btn .icon { font-size: 22px; display: block; margin-bottom: 4px; }
+
+  .btn-primary {
+    width: 100%; padding: 16px;
+    background: linear-gradient(135deg, var(--leaf), var(--leaf-light));
+    color: white; border: none; border-radius: 14px; font-size: 17px; font-weight: 700;
+    cursor: pointer; font-family: 'Baloo 2', sans-serif; transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(45,106,47,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,106,47,0.4); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary.loading { pointer-events: none; opacity: 0.85; }
+
+  .ai-response {
+    display: none; background: linear-gradient(135deg, rgba(45,106,47,0.06), rgba(212,168,67,0.06));
+    border: 2px solid rgba(45,106,47,0.2); border-radius: 16px; padding: 20px; margin-top: 20px;
+    animation: fadeUp 0.4s ease;
+  }
+  .ai-response.visible { display: block; }
+  .ai-response-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    padding-bottom: 14px; border-bottom: 1px solid rgba(45,106,47,0.15);
+  }
+  .ai-avatar {
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--leaf), var(--leaf-light));
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .ai-response-header strong { font-size: 15px; color: var(--leaf); }
+  .ai-response-header span { font-size: 12px; color: var(--text-mid); margin-left: auto; }
+  .ai-text { font-size: 15px; line-height: 1.7; color: var(--text-dark); white-space: pre-wrap; }
+
+  .typing-dots { display: inline-flex; gap: 4px; align-items: center; padding: 4px 0; }
+  .typing-dots span {
+    width: 8px; height: 8px; background: var(--leaf); border-radius: 50%;
+    animation: bounce 1.2s infinite; display: inline-block;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-8px); }
+  }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .stat-box {
+    background: var(--white); border-radius: 16px; padding: 18px 14px; text-align: center;
+    box-shadow: 0 2px 12px var(--shadow); border: 1px solid rgba(196,149,106,0.15);
+  }
+  .stat-num { font-size: 32px; font-weight: 800; color: var(--soil); line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--text-mid); margin-top: 4px; font-weight: 500; }
+
+  .kisan-list { display: flex; flex-direction: column; gap: 12px; }
+  .kisan-card {
+    background: var(--white); border-radius: 16px; padding: 18px;
+    box-shadow: 0 2px 12px var(--shadow); border-left: 4px solid var(--wheat);
+    transition: all 0.2s; cursor: pointer;
+  }
+  .kisan-card:hover { transform: translateX(4px); border-left-color: var(--leaf); }
+  .kisan-card.urgent { border-left-color: #e74c3c; }
+  .kisan-name { font-size: 16px; font-weight: 700; color: var(--soil); }
+  .kisan-meta { font-size: 12px; color: var(--text-mid); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .problem-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .tag { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .tag-open { background: #fff3cd; color: #856404; }
+  .tag-solved { background: #d4edda; color: #155724; }
+  .tag-urgent { background: #f8d7da; color: #721c24; }
+  .tag-crop { background: #e8f4f8; color: #0c5460; }
+
+  .price-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .price-card {
+    background: var(--white); border-radius: 16px; padding: 18px 14px; text-align: center;
+    box-shadow: 0 2px 12px var(--shadow); border: 1px solid rgba(196,149,106,0.15);
+    position: relative; overflow: hidden;
+  }
+  .price-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--wheat), var(--leaf));
+  }
+  .crop-emoji { font-size: 32px; margin-bottom: 6px; }
+  .crop-name { font-size: 14px; font-weight: 700; color: var(--soil); }
+  .crop-price { font-size: 26px; font-weight: 800; color: var(--leaf); margin: 4px 0; }
+  .crop-unit { font-size: 11px; color: var(--text-mid); }
+  .price-change { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-top: 6px; }
+  .up { background: #d4edda; color: #155724; }
+  .down { background: #f8d7da; color: #721c24; }
+  .same { background: #e8f4f8; color: #0c5460; }
+
+  .content-grid { display: flex; flex-direction: column; gap: 14px; }
+  .content-item {
+    background: var(--white); border-radius: 16px; padding: 18px;
+    box-shadow: 0 2px 12px var(--shadow); display: flex; gap: 14px; align-items: flex-start;
+    border: 1px solid rgba(196,149,106,0.15); transition: all 0.2s;
+  }
+  .content-item:hover { box-shadow: 0 4px 24px var(--shadow); }
+  .platform-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .yt { background: #ff0000; }
+  .wa { background: #25d366; }
+  .ig { background: linear-gradient(135deg, #405de6, #833ab4, #e1306c, #fd1d1d); }
+  .fb { background: #1877f2; }
+  .content-info { flex: 1; }
+  .content-title { font-size: 15px; font-weight: 700; color: var(--soil); margin-bottom: 4px; }
+  .content-desc { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+  .content-week { font-size: 11px; font-weight: 600; color: var(--wheat); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .chat-container { background: var(--white); border-radius: 20px; box-shadow: 0 2px 20px var(--shadow); overflow: hidden; border: 1px solid rgba(196,149,106,0.15); }
+  .chat-header { background: linear-gradient(135deg, var(--soil), var(--earth)); padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+  .chat-header .ai-avatar { width: 40px; height: 40px; font-size: 20px; }
+  .chat-header-text strong { display: block; color: var(--wheat-light); font-size: 16px; }
+  .chat-header-text span { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .online-dot { width: 8px; height: 8px; background: #2ecc71; border-radius: 50%; margin-left: auto; animation: pulse-glow 2s infinite; box-shadow: 0 0 8px #2ecc71; }
+
+  .quick-prompts { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px; background: #f9f5ef; border-bottom: 1px solid #e8ddd5; }
+  .quick-btn {
+    padding: 6px 14px; background: var(--white); border: 1.5px solid #c4956a;
+    border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--earth);
+    cursor: pointer; font-family: 'Baloo 2', sans-serif; transition: all 0.2s;
+  }
+  .quick-btn:hover { background: var(--earth); color: white; border-color: var(--earth); }
+
+  .chat-messages {
+    padding: 20px; min-height: 280px; max-height: 380px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 14px; background: #f9f5ef;
+  }
+  .msg { display: flex; gap: 10px; align-items: flex-end; animation: fadeUp 0.3s ease; }
+  .msg.user { flex-direction: row-reverse; }
+  .msg-bubble { max-width: 75%; padding: 12px 16px; border-radius: 18px; font-size: 14px; line-height: 1.6; }
+  .msg.bot .msg-bubble { background: var(--white); color: var(--text-dark); border-bottom-left-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .msg.user .msg-bubble { background: linear-gradient(135deg, var(--leaf), var(--leaf-light)); color: white; border-bottom-right-radius: 4px; }
+  .msg-avatar { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .msg.bot .msg-avatar { background: linear-gradient(135deg, var(--wheat), var(--wheat-light)); }
+  .msg.user .msg-avatar { background: linear-gradient(135deg, var(--leaf), var(--leaf-light)); color: white; font-weight: 700; font-size: 12px; }
+
+  .chat-input-area { padding: 16px; border-top: 1px solid #e8ddd5; display: flex; gap: 10px; background: var(--white); }
+  .chat-input {
+    flex: 1; padding: 12px 16px; border: 2px solid #e8ddd5; border-radius: 24px;
+    font-size: 14px; font-family: 'Baloo 2', sans-serif; outline: none; transition: all 0.2s; background: var(--cream);
+  }
+  .chat-input:focus { border-color: var(--wheat); background: var(--white); }
+  .send-btn {
+    width: 46px; height: 46px; background: linear-gradient(135deg, var(--leaf), var(--leaf-light));
+    border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; font-size: 18px; transition: all 0.2s; flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(45,106,47,0.3);
+  }
+  .send-btn:hover { transform: scale(1.1); }
+  .send-btn:active { transform: scale(0.95); }
+
+  .note { text-align: center; font-size: 12px; color: var(--text-mid); margin-top: 28px; line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    .header-text h1 { font-size: 22px; }
+    .stats-row { gap: 8px; }
+    .stat-num { font-size: 24px; }
+    .price-grid { grid-template-columns: repeat(2, 1fr); }
+    .badge { display: none; }
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: #c4956a; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-icon">🌾</div>
+    <div class="header-text">
+      <h1>किसान साथी</h1>
+      <p>Shrawasti, Uttar Pradesh — AI Powered Agri Platform</p>
+    </div>
+    <div class="badge">BETA</div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="showSection('advisory', this)">🤖 AI Advisory</button>
+  <button class="tab" onclick="showSection('kisan', this)">👨‍🌾 Kisan DB</button>
+  <button class="tab" onclick="showSection('mandi', this)">📊 Mandi Rates</button>
+  <button class="tab" onclick="showSection('content', this)">🎬 Content Plan</button>
+  <button class="tab" onclick="showSection('problem', this)">📝 Problem Submit</button>
+</div>
+
+<main>
+
+  <!-- AI ADVISORY CHAT -->
+  <div class="section active" id="advisory">
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="ai-avatar">🤖</div>
+        <div class="chat-header-text">
+          <strong>Kisan Saathi AI</strong>
+          <span>Hindi mein pucho — agri expert hoon</span>
+        </div>
+        <div class="online-dot"></div>
+      </div>
+      <div class="quick-prompts">
+        <button class="quick-btn" onclick="sendQuick('गन्ने में लाल सड़न की समस्या है')">🎋 गन्ना रोग</button>
+        <button class="quick-btn" onclick="sendQuick('गेहूं के पत्ते पीले हो रहे हैं')">🌾 गेहूं पीला</button>
+        <button class="quick-btn" onclick="sendQuick('मिट्टी की जांच कैसे करें')">🌱 मिट्टी जांच</button>
+        <button class="quick-btn" onclick="sendQuick('आज मंडी में क्या रेट है')">💰 मंडी रेट</button>
+        <button class="quick-btn" onclick="sendQuick('फसल बीमा कैसे करें')">🛡️ बीमा</button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">
+          <div class="msg-avatar">🌾</div>
+          <div class="msg-bubble">
+            नमस्ते किसान भाई! 🙏<br><br>
+            मैं आपका <strong>किसान साथी AI</strong> हूं। श्रावस्ती जिले के किसानों की हर समस्या का समाधान करने के लिए यहां हूं।<br><br>
+            अपनी फसल की समस्या हिंदी में बताइए — मैं तुरंत मदद करूंगा! 🌱
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chatInput" placeholder="अपनी समस्या यहाँ लिखें..." onkeypress="handleEnter(event)">
+        <button class="send-btn" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+    <p class="note">⚠️ AI की सलाह प्रारंभिक guidance के लिए है। गंभीर समस्या पर KVK श्रावस्ती से संपर्क करें।</p>
+  </div>
+
+  <!-- KISAN DATABASE -->
+  <div class="section" id="kisan">
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num">47</div><div class="stat-label">कुल किसान</div></div>
+      <div class="stat-box"><div class="stat-num">23</div><div class="stat-label">Active Cases</div></div>
+      <div class="stat-box"><div class="stat-num">89%</div><div class="stat-label">Solved Rate</div></div>
+    </div>
+    <div class="kisan-list">
+      <div class="kisan-card urgent" onclick="openKisan('ramkhelawan')">
+        <div class="kisan-name">🔴 रामखेलावन यादव</div>
+        <div class="kisan-meta"><span>📍 इकौना, श्रावस्ती</span><span>🌾 गन्ना + गेहूं</span><span>📐 3 बीघा</span></div>
+        <div class="problem-tags"><span class="tag tag-urgent">मिट्टी जांच जरूरी</span><span class="tag tag-open">जल निकासी समस्या</span><span class="tag tag-crop">गन्ना</span></div>
+      </div>
+      <div class="kisan-card" onclick="openKisan('suresh')">
+        <div class="kisan-name">✅ सुरेश कुमार पटेल</div>
+        <div class="kisan-meta"><span>📍 भिंगा, श्रावस्ती</span><span>🌾 गेहूं + दलहन</span><span>📐 5 बीघा</span></div>
+        <div class="problem-tags"><span class="tag tag-solved">Yellow leaf — Solved ✓</span><span class="tag tag-open">Fertilizer Advisory</span></div>
+      </div>
+      <div class="kisan-card" onclick="openKisan('rajkumar')">
+        <div class="kisan-name">🟡 राजकुमार वर्मा</div>
+        <div class="kisan-meta"><span>📍 जमुनहा, श्रावस्ती</span><span>🌾 धान + गन्ना</span><span>📐 2 बीघा</span></div>
+        <div class="problem-tags"><span class="tag tag-open">मंडी रेट Alert चाहिए</span><span class="tag tag-open">लोन Advisory</span></div>
+      </div>
+      <div class="kisan-card" onclick="openKisan('maya')">
+        <div class="kisan-name">✅ माया देवी</div>
+        <div class="kisan-meta"><span>📍 सिरसिया, श्रावस्ती</span><span>🌾 सब्जी + धान</span><span>📐 1.5 बीघा</span></div>
+        <div class="problem-tags"><span class="tag tag-solved">Pest Control — Solved ✓</span><span class="tag tag-crop">सब्जी</span></div>
+      </div>
+    </div>
+    <div style="margin-top:20px">
+      <button class="btn-primary" onclick="showSection('problem', document.querySelectorAll('.tab')[4])" style="background: linear-gradient(135deg, var(--wheat), var(--wheat-light)); color: var(--soil);">
+        + नया किसान जोड़ें
+      </button>
+    </div>
+  </div>
+
+  <!-- MANDI RATES -->
+  <div class="section" id="mandi">
+    <div class="card">
+      <div class="card-title"><span>📊</span> आज के मंडी भाव — श्रावस्ती / भिंगा</div>
+      <div style="font-size:12px; color: var(--text-mid); margin-bottom:16px;">अंतिम अपडेट: आज सुबह 9:00 बजे | स्रोत: Agmarknet</div>
+      <div class="price-grid">
+        <div class="price-card"><div class="crop-emoji">🎋</div><div class="crop-name">गन्ना</div><div class="crop-price">₹350</div><div class="crop-unit">प्रति क्विंटल (SAP)</div><div class="price-change same">━ SAP Fixed</div></div>
+        <div class="price-card"><div class="crop-emoji">🌾</div><div class="crop-name">गेहूं</div><div class="crop-price">₹2,275</div><div class="crop-unit">प्रति क्विंटल</div><div class="price-change up">▲ +₹25</div></div>
+        <div class="price-card"><div class="crop-emoji">🌾</div><div class="crop-name">धान</div><div class="crop-price">₹2,183</div><div class="crop-unit">प्रति क्विंटल</div><div class="price-change down">▼ -₹18</div></div>
+        <div class="price-card"><div class="crop-emoji">🫘</div><div class="crop-name">अरहर दाल</div><div class="crop-price">₹6,800</div><div class="crop-unit">प्रति क्विंटल</div><div class="price-change up">▲ +₹120</div></div>
+        <div class="price-card"><div class="crop-emoji">🫘</div><div class="crop-name">मसूर</div><div class="crop-price">₹5,200</div><div class="crop-unit">प्रति क्विंटल</div><div class="price-change same">━ कोई बदलाव नहीं</div></div>
+        <div class="price-card"><div class="crop-emoji">🥔</div><div class="crop-name">आलू</div><div class="crop-price">₹820</div><div class="crop-unit">प्रति क्विंटल</div><div class="price-change down">▼ -₹40</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>🤖</span> AI Price Advisory</div>
+      <div style="background: linear-gradient(135deg, rgba(45,106,47,0.08), rgba(212,168,67,0.08)); padding:16px; border-radius:12px; border-left: 4px solid var(--leaf);">
+        <div style="font-size:14px; line-height:1.7; color: var(--text-dark);">
+          🌾 <strong>गेहूं किसानों के लिए:</strong> आज रेट ₹2,275 है — MSP से ऊपर है। अगले 2 हफ्ते में थोड़ी गिरावट संभव है। <strong>अभी बेचना फायदेमंद है।</strong><br><br>
+          🎋 <strong>गन्ना किसानों के लिए:</strong> SAP ₹350/क्विंटल — मिल पेमेंट ट्रैकिंग के लिए WhatsApp पर "MERA PARCHI" लिखें।<br><br>
+          🫘 <strong>अरहर दाल:</strong> रेट ऊपर जा रहा है — अगर स्टॉक है तो थोड़ा रुकें।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT PLAN -->
+  <div class="section" id="content">
+    <div class="card">
+      <div class="card-title"><span>📅</span> इस हफ्ते का Content Plan</div>
+      <div class="content-grid">
+        <div class="content-item">
+          <div class="platform-icon yt">▶️</div>
+          <div class="content-info">
+            <div class="content-title">श्रावस्ती के किसान — यह channel आपके लिए है!</div>
+            <div class="content-desc">पहला video — faceless, voice-over style। Channel का उद्देश्य बताओ। किसानों को problems share करने के लिए invite करो।</div>
+            <div class="content-week">🎬 YouTube • इस शनिवार</div>
+          </div>
+        </div>
+        <div class="content-item">
+          <div class="platform-icon wa">💬</div>
+          <div class="content-info">
+            <div class="content-title">Daily Mandi Alert — WhatsApp Broadcast</div>
+            <div class="content-desc">हर सुबह 7 बजे — भिंगा और इकौना मंडी के 5 मुख्य फसलों के भाव। Simple format में।</div>
+            <div class="content-week">📱 WhatsApp • Daily</div>
+          </div>
+        </div>
+        <div class="content-item">
+          <div class="platform-icon fb">👥</div>
+          <div class="content-info">
+            <div class="content-title">Facebook Group: "किसान साथी श्रावस्ती"</div>
+            <div class="content-desc">Open group बनाओ। पहला post: अपनी खेती की कोई भी समस्या यहाँ share करो — free में expert advice मिलेगी।</div>
+            <div class="content-week">👥 Facebook • इस रविवार</div>
+          </div>
+        </div>
+        <div class="content-item">
+          <div class="platform-icon ig">📸</div>
+          <div class="content-info">
+            <div class="content-title">"श्रावस्ती का किसान" — Data Infographic</div>
+            <div class="content-desc">जिले की farming stats। Visual format में। Investors और agri partners के लिए।</div>
+            <div class="content-week">📸 Instagram • इस रविवार</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>💡</span> AI से Content Ideas लो</div>
+      <div class="input-group">
+        <label>इस हफ्ते की मुख्य समस्या</label>
+        <input type="text" id="contentTopic" placeholder="जैसे: गन्ने में लाल सड़न, गेहूं की कटाई का सही समय...">
+      </div>
+      <button class="btn-primary" onclick="generateContent()">🤖 AI से Content Ideas Generate करो</button>
+      <div class="ai-response" id="contentResponse">
+        <div class="ai-response-header">
+          <div class="ai-avatar">🤖</div>
+          <strong>Content Ideas तैयार हैं!</strong>
+          <span id="contentTime"></span>
+        </div>
+        <div class="ai-text" id="contentText"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM SUBMIT -->
+  <div class="section" id="problem">
+    <div class="card">
+      <div class="card-title"><span>📝</span> किसान की समस्या दर्ज करें</div>
+      <div class="input-group">
+        <label>किसान का नाम</label>
+        <input type="text" id="kisanName" placeholder="जैसे: रामखेलावन यादव">
+      </div>
+      <div class="input-group">
+        <label>गाँव / ब्लॉक</label>
+        <input type="text" id="kisanVillage" placeholder="जैसे: इकौना, भिंगा, जमुनहा...">
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div class="input-group">
+          <label>मुख्य फसल</label>
+          <select id="kisanCrop">
+            <option value="">चुनें...</option>
+            <option>गन्ना</option><option>गेहूं</option><option>धान</option>
+            <option>अरहर</option><option>मसूर</option><option>सब्जी</option><option>अन्य</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>जमीन (बीघा)</label>
+          <input type="number" id="kisanLand" placeholder="जैसे: 3">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>समस्या का प्रकार</label>
+        <select id="problemType">
+          <option value="">चुनें...</option>
+          <option>फसल रोग / कीट</option><option>मिट्टी की समस्या</option>
+          <option>पानी / सिंचाई</option><option>मंडी / बिक्री</option>
+          <option>खाद / बीज</option><option>लोन / बीमा</option>
+          <option>सरकारी योजना</option><option>अन्य</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>समस्या विस्तार से बताएं</label>
+        <textarea id="problemDesc" placeholder="जैसे: मेरे गन्ने के पत्ते ऊपर से सूख रहे हैं, नीचे से ठीक हैं। 10 दिन से हो रहा है..."></textarea>
+      </div>
+      <div class="input-group">
+        <label>Media Upload (Optional)</label>
+        <div class="media-btns">
+          <button class="media-btn"><span class="icon">📷</span>Photo</button>
+          <button class="media-btn"><span class="icon">🎥</span>Video</button>
+          <button class="media-btn"><span class="icon">🎤</span>Audio</button>
+        </div>
+      </div>
+      <button class="btn-primary" id="submitBtn" onclick="submitProblem()">
+        🤖 AI Analysis करो & Solution भेजो
+      </button>
+      <div class="ai-response" id="aiResponse">
+        <div class="ai-response-header">
+          <div class="ai-avatar">🤖</div>
+          <strong>किसान साथी AI का जवाब</strong>
+          <span id="responseTime"></span>
+        </div>
+        <div class="ai-text" id="aiResponseText"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // ✅ SECURE API CALL — key kabhi browser mein nahi aayegi
+  async function callAPI(messages, system) {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages, system })
+    });
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    return data.content[0].text;
+  }
+
+  const KISAN_SYSTEM = `Tu ek experienced agricultural advisor hai jo Uttar Pradesh ke Shrawasti district mein kaam karta hai.
+Tu sirf Hindi mein jawab deta hai — simple, practical aur farmer-friendly language mein.
+Awadhi words use kar jab zaruri ho.
+Shrawasti ki main crops: Ganna, Gehun, Dhan, Arhar, Masoor, Sabzi.
+Soil: mostly loamy, alluvial.
+Har jawab mein: problem pehchaan, turant solution, kab result aayega, kab expert bulayein.
+150-200 words max. Emojis use karo.`;
+
+  function showSection(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (el) el.classList.add('active');
+  }
+
+  // CHAT
+  let chatHistory = [];
+
+  function handleEnter(e) { if (e.key === 'Enter') sendMessage(); }
+
+  async function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+    addMessage(msg, 'user');
+    chatHistory.push({ role: 'user', content: msg });
+    const typingId = addTyping();
+    try {
+      const reply = await callAPI(chatHistory, KISAN_SYSTEM);
+      removeTyping(typingId);
+      addMessage(reply, 'bot');
+      chatHistory.push({ role: 'assistant', content: reply });
+    } catch {
+      removeTyping(typingId);
+      addMessage('Maafi — abhi connection mein dikkat hai. Thodi der baad dobara try karein. 🙏', 'bot');
+    }
+  }
+
+  function addMessage(text, type) {
+    const container = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = `msg ${type}`;
+    div.innerHTML = `<div class="msg-avatar">${type === 'bot' ? '🌾' : 'V'}</div><div class="msg-bubble">${text.replace(/\n/g, '<br>')}</div>`;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function addTyping() {
+    const container = document.getElementById('chatMessages');
+    const id = 'typing-' + Date.now();
+    const div = document.createElement('div');
+    div.className = 'msg bot'; div.id = id;
+    div.innerHTML = `<div class="msg-avatar">🌾</div><div class="msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+    return id;
+  }
+
+  function removeTyping(id) { const el = document.getElementById(id); if (el) el.remove(); }
+
+  function sendQuick(text) { document.getElementById('chatInput').value = text; sendMessage(); }
+
+  // PROBLEM SUBMIT
+  async function submitProblem() {
+    const name = document.getElementById('kisanName').value;
+    const desc = document.getElementById('problemDesc').value;
+    if (!name || !desc) { alert('Kisan ka naam aur samasya zaroor bharen!'); return; }
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = '🔄 AI Analysis ho rahi hai...';
+    btn.classList.add('loading');
+
+    const prompt = `Kisan: ${name}, Gaon: ${document.getElementById('kisanVillage').value || 'Shrawasti'}, Fasal: ${document.getElementById('kisanCrop').value || '?'}, Zameen: ${document.getElementById('kisanLand').value || '?'} bigha, Problem type: ${document.getElementById('problemType').value || 'general'}\n\nSamasya: ${desc}`;
+
+    const responseDiv = document.getElementById('aiResponse');
+    const responseText = document.getElementById('aiResponseText');
+    responseDiv.classList.remove('visible');
+
+    try {
+      const answer = await callAPI([{ role: 'user', content: prompt }], KISAN_SYSTEM);
+      responseText.textContent = answer;
+      document.getElementById('responseTime').textContent = new Date().toLocaleTimeString('hi-IN');
+      responseDiv.classList.add('visible');
+    } catch {
+      responseText.textContent = '❌ Maafi — connection mein dikkat hai. Dobara try karein.\n\nYa seedha KVK Shrawasti se sampark karein.';
+      responseDiv.classList.add('visible');
+    }
+
+    btn.textContent = '🤖 AI Analysis karo & Solution bhejo';
+    btn.classList.remove('loading');
+  }
+
+  // CONTENT GENERATOR
+  async function generateContent() {
+    const topic = document.getElementById('contentTopic').value;
+    if (!topic) { alert('Topic zaroor bharen!'); return; }
+
+    const responseDiv = document.getElementById('contentResponse');
+    const responseText = document.getElementById('contentText');
+    responseText.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+    responseDiv.classList.add('visible');
+
+    const prompt = `Main Shrawasti UP ka agri content creator hun — YouTube, WhatsApp, Facebook, Instagram pe kisan community build kar raha hun.\nIs hafte ki main farming problem: "${topic}"\n\nDe: 1) YouTube video idea (faceless, voice-over) — title + 3 key points\n2) WhatsApp message (short, practical)\n3) Facebook post (community engagement)\n4) Instagram caption (urban audience)\n\nSab Hindi mein. Shrawasti-specific context.`;
+
+    try {
+      const answer = await callAPI([{ role: 'user', content: prompt }], 'Tu ek agri content strategist hai Shrawasti UP ke liye. Hindi mein practical content ideas do.');
+      document.getElementById('contentTime').textContent = new Date().toLocaleTimeString('hi-IN');
+      responseText.textContent = answer;
+    } catch {
+      responseText.textContent = '❌ Content generation mein dikkat aayi. Dobara try karein.';
+    }
+  }
+
+  function openKisan(name) {
+    showSection('advisory', document.querySelectorAll('.tab')[0]);
+    const q = {
+      ramkhelawan: 'रामखेलावन यादव: गन्ना + गेहूं, 3 बीघा, इकौना। मिट्टी और जल निकासी समस्या — क्या करें?',
+      suresh: 'सुरेश पटेल: गेहूं + दलहन, 5 बीघा, भिंगा। Fertilizer advisory क्या होगी?',
+      rajkumar: 'राजकुमार वर्मा: धान + गन्ना, 2 बीघा, जमुनहा। मंडी रेट alert और loan advisory दो।',
+      maya: 'माया देवी: सब्जी + धान, 1.5 बीघा, सिरसिया। Pest control के बाद आगे क्या करें?'
+    };
+    setTimeout(() => { document.getElementById('chatInput').value = q[name] || ''; sendMessage(); }, 400);
+  }
+</script>
+</body>
+</html>
